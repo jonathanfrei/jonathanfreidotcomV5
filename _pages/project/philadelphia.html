@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the Burn the Philadelphia trailer was directed and produced with OpenCode: script, historical research, AI reference stills, Grok video, local score, and assembly — plus the learnings.">
+<link rel="icon" href="/assets/img/favicon.ico" type="image/png">
+<title>Burn the Philadelphia — How the First Draft Trailer Was Made</title>
+<style>
+  :root{
+    --ink:#ece7dc; --muted:#a89f8d; --dim:#6f695d; --bg:#0e0d0b; --panel:#171512; --panel2:#1e1b17;
+    --line:#353026; --accent:#c98a3d; --accent2:#8fa3b0; --bad:#c96a5a; --good:#8fae7d; --warn:#d4a24e;
+    --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:16.5px}
+  a{color:var(--accent)}
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0e0d0b 4%,rgba(14,13,11,.35) 45%,rgba(14,13,11,.15) 70%),linear-gradient(to right,rgba(14,13,11,.55),transparent 60%)}
+  .hero .inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:120px 24px 56px;width:100%}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(38px,6vw,72px);line-height:1.05;margin:14px 0 18px;max-width:14ch}
+  h1 em{font-style:italic;color:#d8c9a8}
+  .lede{font-size:19px;color:#ddd6c6;max-width:62ch;margin:0 0 26px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px}
+  .fact{background:rgba(14,13,11,.72);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:13.5px}
+  .fact b{display:block;font-family:var(--serif);font-size:19px;font-weight:normal;color:#fff}
+  .fact span{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  main{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+  nav.toc{margin:34px 0 10px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:18px 22px}
+  nav.toc h2{margin:0 0 10px;font-size:13px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:44px}
+  nav.toc li{margin:5px 0;break-inside:avoid}
+  section{margin-top:72px}
+  h2.sec{font-family:var(--serif);font-weight:normal;font-size:clamp(27px,3.6vw,40px);line-height:1.15;margin:0 0 6px}
+  .secno{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .sub{color:var(--muted);max-width:68ch;margin:0 0 26px;font-size:16.5px}
+  p{max-width:72ch}
+  .who{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:99px;border:1px solid var(--line)}
+  .chip.dir{background:#26303a;color:#bcd2e0;border-color:#3a4a58}
+  .chip.ai{background:#33291b;color:#e8c99a;border-color:#5a4826}
+  .chip.both{background:#232b1e;color:#c4dcb2;border-color:#3d4d33}
+  figure{margin:26px 0}
+  figure img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+  figure.contain img{max-height:640px;object-fit:contain;background:#080807}
+  figcaption{color:var(--muted);font-size:13.5px;margin-top:9px;max-width:78ch}
+  figcaption b{color:var(--ink);font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr} nav.toc ol{columns:1}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+  .card h3{margin:0 0 8px;font-family:var(--serif);font-weight:normal;font-size:20px}
+  .card p{margin:0;font-size:15px;color:#cfc8b8}
+  blockquote{margin:20px 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-family:var(--serif);font-style:italic;font-size:19px;color:#e6ddc9;max-width:66ch}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+  .stepper{border-left:2px solid var(--line);margin:26px 0 8px 8px;padding-left:26px}
+  .step{position:relative;padding:0 0 26px}
+  .step:before{content:"";position:absolute;left:-35px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .step.bad:before{border-color:var(--bad)} .step.good:before{border-color:var(--good)} .step.warn:before{border-color:var(--warn)}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step .when{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+  .step p{margin:4px 0 0;font-size:15px;color:#cfc8b8}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #4a4232}
+  td b{color:#fff}
+  .verdict{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  .v-good{color:var(--good)} .v-bad{color:var(--bad)} .v-warn{color:var(--warn)} .v-mid{color:var(--accent2)}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .strip figure{margin:0} .strip img{aspect-ratio:2.39/1;object-fit:cover}
+  .strip figcaption{font-size:12px}
+  @media(max-width:820px){.strip{grid-template-columns:1fr 1fr}}
+  .pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:24px 0}
+  .pipe .node{flex:1 1 130px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 12px;text-align:center}
+  .pipe .node b{display:block;font-family:var(--serif);font-weight:normal;font-size:16px;margin-bottom:4px}
+  .pipe .node span{font-size:12px;color:var(--muted);line-height:1.45;display:block}
+  .pipe .arrow{align-self:center;padding:0 7px;color:var(--accent);font-size:19px}
+  .note{background:#1c1913;border:1px solid #4a3d24;border-radius:8px;padding:18px 22px;margin:24px 0}
+  .note h3{margin:0 0 6px;font-size:15px;color:var(--warn);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .note p{margin:0;font-size:15px}
+  ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:5px 0;font-size:15px;color:#cfc8b8;max-width:72ch}
+  .open{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:22px 0}
+  .open .row{display:grid;grid-template-columns:210px 1fr 150px;gap:0;border-bottom:1px solid var(--line)}
+  .open .row:last-child{border-bottom:none}
+  .open .row>div{padding:13px 16px;font-size:14.5px;color:#cfc8b8}
+  .open .row>div:first-child{font-weight:600;color:var(--ink);background:var(--panel)}
+  .open .row.head>div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel2);padding:10px 16px}
+  @media(max-width:820px){.open .row{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--line);margin-top:80px;padding-top:28px;color:var(--muted);font-size:13.5px}
+  footer code{font-family:var(--mono);font-size:12px;color:#cbbd9d}
+  .quote-note{font-size:13px;color:var(--dim)}
+  a.file{font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="philadelphia/frame-82.jpg" alt="Final trailer frame: the small ketch Intrepid pulls away from the burning frigate Philadelphia">
+  <div class="inner">
+    <div class="kicker">Production process report · First draft · December 2026</div>
+    <h1>Burn the <em>Philadelphia</em></h1>
+    <p class="lede">How a 1:40 movie trailer for a film that may never be made was written, researched, storyboarded,
+    generated, animated, scored and assembled — in two OpenCode sessions, with a human director making the calls
+    and an AI system doing the heavy lifting. What was tried, what failed, and the pipeline that finally worked.</p>
+    <p style="font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#e8c99a;margin:0 0 28px">Directed and produced by Jonathan Frei · with OpenCode</p>
+    <div class="facts">
+      <div class="fact"><b>97.5 s</b><span>Final assembly v01</span></div>
+      <div class="fact"><b>29 shots</b><span>S010–S220 + 2 cards</span></div>
+      <div class="fact"><b>2.39 : 1 · 24 fps</b><span>1472 × 608</span></div>
+      <div class="fact"><b>2 sessions</b><span>Dec 21–22, 2026</span></div>
+      <div class="fact"><b>43 video takes</b><span>Preserved natives</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#credits">Credits, models &amp; production stats</a></li>
+    <li><a href="#story">The story the trailer has to tell</a></li>
+    <li><a href="#sessions">The two sessions, in one page</a></li>
+    <li><a href="#writing">1 · Writing: script, beats, shots</a></li>
+    <li><a href="#research">2 · Historical research &amp; reference specs</a></li>
+    <li><a href="#refs">3 · The reference-image problem (and its answer)</a></li>
+    <li><a href="#providers">4 · Codex vs Muse: a controlled test</a></li>
+    <li><a href="#look">5 · The look: rejecting “polished TV”</a></li>
+    <li><a href="#shots">6 · Shot production, batch by batch</a></li>
+    <li><a href="#sound">7 · Sound, music and the edit</a></li>
+    <li><a href="#final">8 · Full assembly v01 and the QA cut</a></li>
+    <li><a href="#worked">The pipeline that finally worked</a></li>
+    <li><a href="#learnings">Learnings register</a></li>
+    <li><a href="#open">Still open: what v01 does not yet solve</a></li>
+    <li><a href="#evidence">Evidence &amp; project index</a></li>
+  </ol>
+</nav>
+
+<p style="color:var(--muted);max-width:72ch">This report is reconstructed from the two OpenCode session transcripts
+(<code style="font-family:var(--mono);font-size:13px">ses_d655cd3e3ffe7FgJ04gO1uc7Ot</code> and
+<code style="font-family:var(--mono);font-size:13px">ses_d63db143effekW2ofC3GBP0jdV</code>) and cross-checked against the
+project record in <code style="font-family:var(--mono);font-size:13px">experiments/burn-the-philadelphia/</code> — script,
+shot list, take log, prompt files and cut lists. Direct quotations are the filmmaker’s words from the sessions.
+Where the record says “provisional” or “not checked,” this report says so too.</p>
+
+<div class="who">
+  <span class="chip dir">DIRECTOR / PRODUCER — sets brief, approves, rejects, selects takes</span>
+  <span class="chip ai">AI / OPENCODE — research, documents, generation runs, assembly scripts</span>
+  <span class="chip both">SHARED — prompts, QA review, fix decisions</span>
+</div>
+
+<!-- ============ CREDITS ============ -->
+<section id="credits">
+  <div class="secno">Credits · Models · Production stats</div>
+  <h2 class="sec">Directed and produced by Jonathan Frei, with OpenCode</h2>
+  <p class="sub">The filmmaker set the brief, art direction and every approval/rejection below, selected the takes, and made the
+  final cut decisions. OpenCode planned the work, ran the generation batches, kept the record, and assembled the cuts.
+  The models actually used — no others contributed media to v01:</p>
+
+  <table>
+    <tr><th style="width:30%">Model</th><th style="width:18%">Type</th><th>Used for</th></tr>
+    <tr><td><b>OpenAI GPT-6.2 Sol</b> <span style="color:var(--dim)">(openai, medium)</span></td><td>Agent / LLM</td><td>Session 1 in full; Session 2 production runs (research, documents, prompt engineering, assembly scripts, QA)</td></tr>
+    <tr><td><b>Muse Ember 1.1</b> <span style="color:var(--dim)">(opencode-go, medium)</span></td><td>Agent / LLM</td><td>Session 2 opening phase, including the Codex reference run and scheduled resume</td></tr>
+    <tr><td><b>Codex built-in image generation</b> <span style="color:var(--dim)">via ChatGPT subscription — exact image model ID not reported by the tool</span></td><td>Image</td><td>First Decatur anchor + coverage and the first USS <i>Philadelphia</i> set (Dec 22, later archived as superseded)</td></tr>
+    <tr><td><b>Meta Muse Image 2</b> <span style="color:var(--dim)">(muse-image-2.0)</span></td><td>Image</td><td>Canonical Decatur/<i>Philadelphia</i> set, all production references, and every shot first-frame still S010–G020</td></tr>
+    <tr><td><b>xAI Grok Imagine Video 1.5</b> <span style="color:var(--dim)">(grok-imagine-video-1.5)</span></td><td>Video</td><td>Image-to-video animation of all 29 shots, with in-clip effects/dialogue sound</td></tr>
+    <tr><td><b>Grok Imagine</b></td><td>Image <span style="color:var(--dim)">(filmmaker-side test)</span></td><td>Grid vs multi-reference experiment in Session 1 (no Grok stills in the final pipeline)</td></tr>
+    <tr><td><b>z-image-turbo</b> <span style="color:var(--dim)">(local, ComfyUI)</span></td><td>Image</td><td>Text-only storyboards and the pencil storyboard set for S010–S040 composition locks</td></tr>
+    <tr><td><b>ACE-Music-V1-Flash</b> <span style="color:var(--dim)">(local, acemusic CLI)</span></td><td>Music</td><td>Temporary score generations; seed 90817263 selected and loop-extended into the cut</td></tr>
+  </table>
+
+  <div class="grid3">
+    <div class="card"><h3>Tokens (OpenCode records)</h3>
+      <ul class="tight">
+        <li>Session 1: 2.11M in · 103k out · 12k reasoning · 46.2M cache-read</li>
+        <li>Session 2: 2.16M in · 248k out · 133k reasoning · 213.5M cache-read</li>
+        <li><b>Total: 4.27M in · 352k out · 146k reasoning · 259.7M cache-read</b></li>
+        <li>Recorded API cost $0 — both sessions ran on subscription routes. (Cache-read is re-read cached context, mostly the large session histories, not new input.)</li>
+      </ul></div>
+    <div class="card"><h3>Images</h3>
+      <ul class="tight">
+        <li><b>86 Muse Image 2 draws</b> logged in folder manifests — $0.85 in itemised charges at $0.01/draw</li>
+        <li><b>23 Codex frames</b> archived (Decatur + <i>Philadelphia</i> sets)</li>
+        <li><b>14 z-image-turbo panels</b> kept (colour boards + pencil set + rerolls)</li>
+        <li><b>126 generated images kept</b> in the project, excluding contact sheets</li>
+        <li>28 historical source images saved (+ Navy Register PDF)</li>
+      </ul></div>
+    <div class="card"><h3>Video &amp; audio</h3>
+      <ul class="tight">
+        <li><b>43 Grok native takes kept</b> (≈5 s each, 720p sources) for 29 shots — redos and rejects preserved</li>
+        <li><b>10 assembly exports</b> built along the way (v01 QA cut included)</li>
+        <li><b>6 ACE score generations</b> + 2 loop-extended renders (8 FLAC files)</li>
+        <li>29 per-shot prompt files; every cut reproducible from its JSON list</li>
+      </ul></div>
+  </div>
+  <p class="quote-note">Token figures are the completed-session totals reported by OpenCode for the two session IDs on the cover.
+  Grok video jobs are recorded by job ID in <code>takes.md</code> without itemised prices, so no honest cost-per-usable-shot can
+  be computed yet — see “Still open.”</p>
+</section>
+
+<!-- ============ STORY ============ -->
+<section id="story">
+  <div class="secno">The film inside the trailer</div>
+  <h2 class="sec">A ship given up, a ship burned, a crew left behind</h2>
+  <p class="sub">On 31 October 1803, USS <i>Philadelphia</i> ran aground off Tripoli. Captain William Bainbridge surrendered her
+  to save his 307-man crew, who were imprisoned ashore while Tripolitans refloated the frigate under their fort’s guns.
+  On the night of 16 February 1804, Lieutenant Stephen Decatur led 75 volunteers in the little ketch <i>Intrepid</i> into the
+  harbor, talked his way alongside, boarded, and burned her.</p>
+
+  <div class="grid3">
+    <div class="card"><h3>0:00–0:16 · Give up the ship</h3><p>Bainbridge looks from a passing gunboat to a wounded man on his own deck, then orders “Lower the colors.” The halyard rattle cuts to a prison gate closing — the order’s consequence, heard as a sound.</p></div>
+    <div class="card"><h3>0:16–0:40 · Burn her</h3><p>Preble, lamp-lit in his cabin: “Past that fort? Burn her.” Below deck in <i>Intrepid</i>, a U.S. Marine steadies a sailor — a frayed red cuff we will meet twice more.</p></div>
+    <div class="card"><h3>0:40–1:40 · Board, burn, return</h3><p>Catalano talks the sentry into letting a “distressed” ketch lie alongside. “Board!” Fire spreads from a single gunport. <i>Intrepid</i> pulls clear. Cut back to prison: Bainbridge passes a cup of water through the bars. Card: the crew stayed captive until peace in 1805.</p></div>
+  </div>
+
+  <figure>
+    <img src="philadelphia/frame-3.5.jpg" alt="Opening shot of the finished trailer: sailors brace on the heeled deck of Philadelphia as the sea crashes over the reef">
+    <figcaption><b>Frame from the finished assembly (S015, ~0:03).</b> The tilted deck against a level horizon is the trailer’s establishing idea: the ship is wrong, the sea is not. Date super is burned in during the edit, not generated in the shot.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ SESSIONS ============ -->
+<section id="sessions">
+  <div class="secno">Provenance</div>
+  <h2 class="sec">Two sessions, one continuous production</h2>
+  <table>
+    <tr><th style="width:26%">Session</th><th style="width:18%">Span</th><th>What it actually did</th></tr>
+    <tr>
+      <td><b>1 · “Ambitious Video Project Idea Mind”</b><br><span style="color:var(--dim);font-family:var(--mono);font-size:12px">ses_d655cd3e…f7Ot · GPT-6.2 Sol</span></td>
+      <td>Dec 21, 22:05 →<br>Dec 22, ~12:58</td>
+      <td>The <b>writing and design</b> session: brief → script v03, beat sheet, 29-shot list, <i>Master and Commander</i> trailer study,
+      art-direction brief, reference specs and historical research, prompt files for Decatur/<i>Philadelphia</i> references, the
+      first approved Codex Decatur portrait, and the first five per-shot prompt files (Muse stills + Grok animation).</td>
+    </tr>
+    <tr>
+      <td><b>2 · “Use Codex Chatgpt Subscription Reference”</b><br><span style="color:var(--dim);font-family:var(--mono);font-size:12px">ses_d63db143…0jdV · Muse Ember → GPT-6.2 Sol</span></td>
+      <td>Dec 22, 05:06 →<br>Dec 22, ~19:39</td>
+      <td>The <b>production</b> session: <i>Philadelphia</i> reference set, the Codex-vs-Muse provider experiment, canonical Muse
+      re-render, all 29 shot stills, Grok animation of every shot, the storyboard pivot, dialogue/voice work, local ACE score,
+      assembly iterations, the full-trailer v01 and the QA cut.</td>
+    </tr>
+  </table>
+  <p class="quote-note">The sessions overlap in time and the filmmaker worked in parallel (Session 1, 12:48: “I’ve created those
+  references and I’m working on more reference images in a parallel session”). Treat them as one production with two desks:
+  Session 1 decided <i>what the film was</i>; Session 2 decided <i>how it could actually be made</i>.</p>
+</section>
+
+<!-- ============ 1 WRITING ============ -->
+<section id="writing">
+  <div class="secno">Step 1 · Writing</div>
+  <h2 class="sec">Script first — and the “larger story” test</h2>
+  <p class="sub">The opening commission was deliberately modest: “create a draft script, beat sheet, and shot list.” Three director
+  interventions in the first hour turned that draft into the trailer that exists today.</p>
+
+  <div class="stepper">
+    <div class="step">
+      <span class="when">SESSION 1 · DEC 21, 22:05</span>
+      <h3>The brief</h3>
+      <blockquote>“I have an ambitious video project idea in mind. It is to be a movie trailer for a film about this burning of the USS Philadelphia. Based on the story of the event, create a draft script, beat sheet, and shot list.”
+      <cite>— Filmmaker, opening message (with a pasted historical summary attached)</cite></blockquote>
+      <p>The agent scaffolded the experiment from the <code>movieFactory</code> template and drafted a 1:40 trailer: grounding and
+      surrender → decision to burn → harbor approach → Catalano’s exchange → boarding and fire → prison ending. Dialogue and the
+      closing prison scene were flagged as dramatized from the start.</p>
+    </div>
+
+    <div class="step">
+      <span class="when">SESSION 1 · DEC 21, 22:51</span>
+      <h3>Borrow the grammar of <i>Master and Commander</i></h3>
+      <blockquote>“The film Master and Commander takes place about a year or so in relation to USS Philadelphia. So we can borrow quite a bit of the Aesthetic, look and feel from that movie. However, it would be with American Marines instead of British. Parse some of the Cuts and shots from the master and commander trailer to use his inspiration and enhancement to the script, beach sheet, and shot list.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>The trailer was studied in five timestamped windows (<code>trailer-reference.md</code>). The usable pattern extracted was editorial,
+      not decorative: cramped deck-level views → a wide that re-establishes the ship → a face holding the consequence of an impact.
+      The borrow also created a character: a recurring U.S. Marine in a worn blue coat with <b>one frayed red cuff</b> — a continuity
+      cue designed to survive cuts between the hold (S095) and the escape (S205). Eight U.S. Marines were historically in the raiding
+      party; the pair’s specific actions are dramatized and the trailer avoids an on-screen headcount.</p>
+    </div>
+
+    <div class="step warn">
+      <span class="when">SESSION 1 · DEC 21, 23:06 — THE KEY REWRITE</span>
+      <h3>“Does the trailer evoke a larger story?”</h3>
+      <blockquote>“The script tells the full story, which is good, as this will just be a trailer as the final finish product without any promise of a full movie to come. However, does the trailer… evoke or suggest a larger story at play? Would it make the viewer want to see a full length feature film about this story? If not, make some revisions to the beats to make it more suggestive of a larger story, but still tell the full story within the trailer.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>The agent’s honest diagnosis of v1: it made you want to know <i>whether the raid works</i>, not what happens to the people
+      afterwards. The rewrite restructured the film around two decisions instead of one event — <b>Bainbridge gives up the ship to save
+      his crew; Decatur is ordered to burn it while that crew is still captive</b> — and planted three callbacks that carry beyond the
+      trailer: the signalman (takes the surrender order → seen through bars → takes a cup of water), the sentry (grants permission →
+      surfaces gasping after the boarding), and the closing card (captivity until peace, 1805). Runtime stayed 1:40. This is the
+      single most consequential editorial decision in the production, and it was the director’s question, not the model’s.</p>
+    </div>
+
+    <div class="step good">
+      <span class="when">SESSION 1 · DEC 21, 23:15</span>
+      <h3>Art-direction brief: the look in one sentence</h3>
+      <p>A dedicated brief (<code>art-direction.md</code>) locked the visual identity before any money was spent on motion — per house workflow:
+      “Design the look before paying for motion.” Its one-sentence version:</p>
+      <blockquote>“A salt-worn naval thriller seen from shoulder height and water level: gray daylight, lanterns small enough to hide behind, and one fire large enough to reveal the harbor.”
+      <cite>— art-direction.md</cite></blockquote>
+      <p>It specified palette and light per world (overcast grounding / lamplit cabin / indigo night harbor / fire / chalk-gray prison),
+      the harbor axis (<i>Philadelphia</i> screen-right, open water screen-left; <i>Intrepid</i> in left-to-right, out right-to-left; Catalano looks up,
+      the sentry looks down), ship silhouettes that must never be confused (tall three-masted frigate vs low two-masted ketch), and the
+      four continuity pairs to approve first: frigate/ketch profiles, matched harbor masters S100/S210, the Catalano–sentry exchange
+      pair, and the Marine’s cuff + prison bars.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>Deliverables of the writing phase</h3>
+      <ul class="tight">
+        <li><code>script.md</code> v03 — timed picture, dialogue, cards, sound (1:40)</li>
+        <li><code>beats.md</code> v03 — 7 beats, each with what the audience learns/feels</li>
+        <li><code>shots.md</code> — 27 shots + 2 cards, edit in/out at 24 fps, 2.39:1</li>
+        <li><code>trailer-reference.md</code> — 5 timestamped <i>Master and Commander</i> cut studies</li>
+        <li><code>art-direction.md</code> + <code>reference-list.md</code> — look and asset locks</li>
+      </ul></div>
+    <div class="card"><h3>Sound was written, not improvised</h3>
+      <p>The script’s sound design is editorial: rope strain and hull scrape with <b>no music</b> over the grounding; the harbor exchange
+      held on breath and water; silence, then “Board!” and a single bootfall <i>before</i> the score’s low bowed pulse enters; the score
+      cuts dead at the prison return. That written sound script later became a production rule — effects and dialogue are generated
+      <i>in</i> the clips, music is laid over the whole cut afterwards (Step 7).</p></div>
+  </div>
+</section>
+
+<!-- ============ 2 RESEARCH ============ -->
+<section id="research">
+  <div class="secno">Step 2 · Research</div>
+  <h2 class="sec">Historical references, saved to the project</h2>
+  <p class="sub">Session 1, 23:43: “Do primary and secondary research to capture details for historical accuracy. Contemporary artist
+  renditions and modern replicas are the preferred sources.” Followed at 23:46 by: “Make sure you save the reference images to the
+  project folder. It will be nice to have those to look back on and compare the shots to the sources.”</p>
+
+  <figure>
+    <img src="philadelphia/hist-hull-lines.jpg" alt="Navy hull lines drawing for USS Philadelphia, Plate VII">
+    <figcaption><b>Source of truth for the ship.</b> The Navy’s Plate VII hull-lines drawing anchored <i>Philadelphia</i>’s proportions, gunport
+    spacing and trim across all three states she needs on screen: grounded and heeled, refloated upright, and burning. 29 historical
+    source images were saved under <code>media/refs/historical-sources/</code>, each credited in <code>historical-source-index.md</code>.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <figure style="margin:0">
+      <img src="philadelphia/hist-decatur-sully.jpg" alt="Sully's 1816 portrait of Stephen Decatur">
+      <figcaption><b>Decatur’s face:</b> Sully’s 1816 portrait — used for facial structure only, with a note that the likeness is ~a decade
+      after the raid. The approved generated anchor was built from it (Step 3).</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <img src="philadelphia/hist-intrepid.jpg" alt="William Lewis's contemporary sketch of USS Intrepid">
+      <figcaption><b><i>Intrepid</i>’s silhouette:</b> William Lewis’s contemporary sketch. Her exact February 1804 sail plan is uncertain in the
+      record, so the specs lock what is known (two masts, low side, rail height, hatch) and leave the rest explicitly open.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <img src="philadelphia/hist-decatur-sully.jpg" alt="Sully's 1816 portrait of Stephen Decatur, the historical likeness source" style="width:100%;height:520px;object-fit:cover;object-position:top">
+      <img src="philadelphia/decatur-canonical-neutral.jpg" alt="Canonical Muse Image 2 Decatur neutral three-quarter reference derived from the Sully portrait" style="width:100%;height:520px;object-fit:cover;object-position:top">
+    </div>
+    <figcaption><b>From portrait to production reference.</b> Left: Sully’s 1816 portrait of Decatur — facial structure only (he was
+    ~25 at the raid; the portrait is a decade later). Right: the canonical neutral 3/4 reference the whole trailer’s Decatur is
+    derived from, generated with the Sully portrait as the historical attachment. Same nose, jaw and hairline carried forward;
+    age, wardrobe and lighting rebuilt for 1804. Every later Decatur angle/outfit/firelight still descends from this frame.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="philadelphia/hist-moran.jpg" alt="Edward Moran's 1897 painting of the burning of the frigate Philadelphia" style="max-height:560px;object-fit:contain;background:#080807">
+    <figcaption><b>Composition reference for the fire:</b> Edward Moran’s <i>Burning of the Frigate Philadelphia in the Harbor of Tripoli</i> (1897,
+    KN 10849, via the U.S. Navy museum) — the wide in which the burning frigate at right and the escaping ketch at left share one frame
+    and one reflection. The trailer’s S210 reuses its scale and reflected light on the trailer’s own established harbor axis.</figcaption>
+  </figure>
+
+  <div class="stepper">
+    <div class="step">
+      <span class="when">SESSION 1 · DEC 22, 00:14</span>
+      <h3>Casting research — including a correction</h3>
+      <p>The filmmaker cast the leads by energy and age: Bainbridge “23, courageous and sympathetic, best supporting actor,” Preble
+      “42, determination and courageous gravitas,” Decatur “25, leading man energy.” Research confirmed Preble (42) and Decatur
+      (25 on raid night, still 24 at the grounding) — and corrected Bainbridge: <b>he was 29, not 23</b>. The specs
+      (<code>american-leads-reference-specs.md</code>, <code>supporting-character-reference-specs.md</code>) also fixed Catalano at probably 36–37 with no
+      authenticated likeness, the eight Marines in the raiding party, and pre–March 1804 uniform details (1802 Navy uniform order;
+      Marine blue short coat with subdued red facings).</p>
+    </div>
+    <div class="step">
+      <span class="when">SESSION 1 · DEC 21–22</span>
+      <h3>Three states of one ship; two states of one prison</h3>
+      <p>Research found that <i>Philadelphia</i> needs separate reference states — grounded (foremast lost, main topgallant gone by the
+      surrender per Bainbridge’s reports), refloated (rig restored, upright under the fort), burning — and that the prison gate
+      composition must match between S040 (day) and S220 (night) down to bar spacing. The harbor was anchored by De Krafft’s 1804
+      chart of Tripoli, period skyline views, and the modern Red Castle; the <i>Hermione</i> replica was used for physical rigging comparison.
+      Documented detail was separated from reconstruction (prison passage, Preble’s cabin layout are dramatized sets).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 REFS ============ -->
+<section id="refs">
+  <div class="secno">Step 3 · References</div>
+  <h2 class="sec">The reference-image problem — three strategies, one survivor</h2>
+  <p class="sub">Continuity is the whole game in a 29-shot trailer built from generated stills: same faces, same hull, same cuff,
+  from different angles and providers. Session 1 spent its last hours oscillating on <i>how</i> to build those references. That
+  oscillation is worth recording because the wrong choice would have poisoned every later batch.</p>
+
+  <figure class="contain">
+    <img src="philadelphia/codex-philadelphia-contact-sheet.jpg" alt="Contact sheet of the first Codex-generated USS Philadelphia reference set">
+    <figcaption><b>The first ship reference set (Codex route, Dec 22).</b> One anchor broadside first — 11 gunports at Plate VII spacing,
+    furled sails — then bow/stern quarters, deck overhead, gunport detail, grounding states and fire states derived from it.
+    Retained today as the superseded experiment record under <code>media/refs/archive-codex-v01/</code>.</figcaption>
+  </figure>
+
+  <div class="stepper">
+    <div class="step bad">
+      <span class="when">SESSION 1 · DEC 22, 02:57–03:10 — STRATEGY A/B, BOTH TESTED</span>
+      <h3>Chained singles vs one master grid</h3>
+      <blockquote>“To get real consistency for all of the different reference angles and shots. It might be better to generate it as one multi-panel image instead of multi-images that are referencing the previous. As there will be more likeness drift… I still think one large prompt with separate views will be preferable. Even though the likeness held, having to deal with multiple different reference images to generate different video clips seems more challenging than the one master reference.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>The filmmaker tested both himself in Grok Imagine: a Sully-based face grid, then 3–5 singles derived from the grid, and argued
+      for a single 4×2 master sheet (face angles + both outfits, front/back). The assistant supplied the master prompt. It was a
+      reasonable theory with two problems: chained derivation accumulates drift, and a grid is awkward to feed a video model
+      one angle at a time.</p>
+    </div>
+
+    <div class="step warn">
+      <span class="when">SESSION 1 · DEC 22, 03:33 — THE REVERSAL</span>
+      <h3>“You were right — Grok prefers multiple references”</h3>
+      <blockquote>“hey so it turns out you were right and grok imagine does prefer multiple reference images instead of just the grid so ignore what I had put in and lets go back to your original approach. Use the codex/chatgpt subscription to generate the first reference image. I'll review and if approved you can use that to generate the rest.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>Survivor strategy: <b>one approved anchor image first, filmmaker review, then separate single-angle references derived from the
+      anchor</b> — each saved as its own file at full resolution, attachable per shot. The master-sheet prompt was kept in the file,
+      explicitly disavowed, as a record of the detour.</p>
+    </div>
+
+    <div class="step good">
+      <span class="when">SESSION 1 · DEC 22, 03:42 → SESSION 2 · DEC 22, 05:06</span>
+      <h3>Anchor → approve → coverage. Then the usage limit hit.</h3>
+      <p>Decatur neutral 3/4 was generated via the Codex/ChatGPT subscription (Sully portrait for facial structure), approved by the
+      filmmaker (“approved, proceed”), and eight coverage frames followed: front/profile, Navy front/rear (single right-shoulder
+      epaulette preserved), raid front/rear, hatch-light and firelight studies. Mid-batch the Codex 5-hour usage limit stopped the
+      run cold — <code>429 usage_limit_reached</code>, no file produced. Session 2 opened by picking the work up, scheduling itself to
+      resume after the reset (“Hopefully, I’ll still be sleeping then. Schedule yourself to resume at 4:45 after the reset.”),
+      and finishing the <i>Philadelphia</i> set in small inspected batches of 2–3. A post-hoc audit found why the meter burned so fast:
+      roughly 91k input tokens per frame (~1.18M total, 88% cached prefix) — one fresh session per frame re-loading full context and
+      full-size reference images every time. Rules extracted: <b>check the subscription meter before a batch, batch 2–4 frames per
+      session, compress reference attachments, and never let a long generation run unattended past a known limit.</b></p>
+    </div>
+
+    <div class="step warn">
+      <span class="when">SESSION 2 · DEC 22, 11:35</span>
+      <h3>A mast is a continuity fact, not a detail</h3>
+      <blockquote>“One shot to redo is the grounding, later image where the ship is missing its front mast and half the center mast.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>The “grounding, later” reference wrongly showed the foremast gone <i>and</i> the mainmast halved. Redrawn in one pass at the
+      filmmaker’s direction: firmly heeled to port, foremast cut close above deck, mainmast retaining lower mast + topmast with
+      course and topsail yards (only the topgallant section lost — “not a stump”), mizzen standing. The rejected take was preserved
+      as a variant, not deleted. The same discipline — <b>rejects are kept, labelled, and never silently overwritten</b> — runs through
+      the whole asset tree.</p>
+    </div>
+  </div>
+
+  <p>Session 1’s last production instruction also set the reference budget: shots-driven, not exhaustive — “Think about what angles
+  will actually be needed based on the shots in which the various characters, ships, and settings will be used so we don’t
+  overproduce references” (12:13). That produced a planned set of 18 further stills with deliberate reuse (Preble’s portrait doubles
+  as the cabin master; the gunboat pass doubles as the later-grounding reverse; one catch frame covers both S200 and S205).</p>
+</section>
+
+<!-- ============ 4 PROVIDERS ============ -->
+<section id="providers">
+  <div class="secno">Step 4 · Provider test</div>
+  <h2 class="sec">Codex vs Muse: one variable at a time</h2>
+  <p class="sub">Session 2, 11:52: “Create the Decatur neutral 3/4 and uniform view; as well as the USS Philadelphia broadside,
+  gunport detail, and stern detail views with muse image 2. Then show a contact sheet comparing the outputs of the two image
+  models.” Same references, same framing, same output sizes, n = 1 per subject — the only changed variable was the image model.</p>
+
+  <figure class="contain">
+    <img src="philadelphia/codex-vs-muse-comparison.jpg" alt="Codex versus Muse contact sheet for five matched subjects">
+    <figcaption><b>Codex vs Muse Image 2, side by side.</b> Five subjects, one draw each, no rerolls — $0.05 total for the Muse side at
+    $0.01/image, 8–12 s per frame. Redos (below) replaced two cells; the v01 sheet is preserved alongside.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:22%">Subject</th><th style="width:39%">Muse Image 2 result</th><th>Reading</th></tr>
+    <tr><td><b>Decatur neutral 3/4</b></td><td>Excellent likeness presentation, strong skin/hair detail.</td><td class="verdict v-good">MATCHED CODEX</td></tr>
+    <tr><td><b>Decatur navy uniform</b></td><td>Strong full-length, single epaulette viewer-left — but fringed/showier than spec, head turned instead of straight-on.</td><td class="verdict v-warn">REDO</td></tr>
+    <tr><td><b><i>Philadelphia</i> broadside</b></td><td>Slight bow angle, sails not fully furled, ~14 smaller gunports vs the Codex anchor’s 11 at Plate VII spacing.</td><td class="verdict v-bad">CODEX HELD GEOMETRY</td></tr>
+    <tr><td><b>Gunport detail</b></td><td>Clean square-on closed lid; plainer than Codex’s open, weathered detail.</td><td class="verdict v-mid">ADEQUATE</td></tr>
+    <tr><td><b>Stern detail</b></td><td>Photographic quality high, but extensive gilt/ochre trim departs from the muted production palette; the stern-fragment cue is lost.</td><td class="verdict v-warn">REDO</td></tr>
+  </table>
+
+  <div class="stepper">
+    <div class="step">
+      <span class="when">SESSION 2 · DEC 22, 11:59</span>
+      <h3>Two redos, two different lessons</h3>
+      <p><b>Decatur uniform:</b> the Muse take had inherited the <i>Codex</i> face. Re-anchored to the Muse neutral portrait instead, the
+      face matched and looked straight-on with a single flat epaulette. Lesson: <b>a reference chain silently chooses whose face you
+      get — anchor each model’s outputs to that model’s own approved portrait.</b></p>
+      <p><b>Stern detail:</b> reworked with the Codex anchor broadside as controlling authority for palette and geometry — dark hull,
+      muted ochre, no gilt. (The first redo prompt was rejected pre-generation for exceeding Muse’s <code>@ImageN</code> mention count:
+      12 counted vs a limit of 10, no charge; rewritten with 4 mentions it succeeded.) Lesson: <b>reference-<i>mention</i> budgets are a
+      real prompt constraint; count your attachments before you submit.</b></p>
+    </div>
+    <div class="step good">
+      <span class="when">SESSION 2 · DEC 22, 12:22 → 12:41</span>
+      <h3>The decision: Muse for the stills pipeline — and one canonical set</h3>
+      <blockquote>“lets go with muse image 2 for the rest of the references” … “Redo the remaining Decatur and Philadelphia reference images. And indicate that those will be the canonical ones, archiving, those made with codex to avoid confusion.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>Muse was far cheaper and faster (subscription-token burn on the Codex route had visibly cost ~30% of a 5-hour limit for one ship set —
+      asked about at 11:27, “What in the process cost so much tokens?”) and matched Codex on people. Codex was stricter on ship
+      geometry, so the winner was a hybrid rule: <b>Muse renders everything, but ship geometry is controlled by the approved anchor
+      references regardless of which model drew them.</b> The full Decatur/<i>Philadelphia</i> set was then re-rendered in Muse (17 stills,
+      19 draws / $0.19 including redos) as the single canonical set in <code>muse-canonical-v01/</code>; every Codex frame was archived under
+      <code>archive-codex-v01/</code> with a do-not-use note. One canonical set, no ambiguity about which files a prompt should attach.</p>
+    </div>
+  </div>
+
+  <figure class="contain">
+    <img src="philadelphia/canonical-contact-sheet.jpg" alt="Canonical Muse reference set: Decatur angles and outfits, Philadelphia states">
+    <figcaption><b>The canonical reference set.</b> Decatur (neutral/front/profile, Navy front/rear, raid front/rear, hatch and firelight)
+    and <i>Philadelphia</i> (broadside, four-angle sheet, deck overhead, gunport, stern, grounding ×2, refloated, fire glow, fire wide).
+    From here on, every shot still attaches these files — never the archived Codex frames.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 5 LOOK ============ -->
+<section id="look">
+  <div class="secno">Step 5 · The look</div>
+  <h2 class="sec">Rejecting “polished TV”: storyboard cheap, stills dear</h2>
+  <p class="sub">The first Grok run on the opening five shots worked technically — and failed the director’s eye. That failure,
+  and the pivot it caused, is the most transferable lesson in the whole production.</p>
+
+  <blockquote>“I’m not super impressed with that 1st run. It feels a bit more like a overly polished, made for TV episode, or a community theater reenactment instead of the more lived in world cinematic experience. Also, it seems like the reference images are being used for composition instead of just likeness.”
+  <cite>— Filmmaker, Session 2, 16:15 — after the first five animated shots</cite></blockquote>
+
+  <div class="stepper">
+    <div class="step bad">
+      <span class="when">WHAT WENT WRONG</span>
+      <h3>References were doing two jobs badly</h3>
+      <p>Handing a video model a polished reference still makes it copy the still — composition, lighting, staging and all — so the
+      “direction” in the prompt fights the image. And a polished still begets polished output: clean costumes, theatrical light,
+      TV-episode finish. The target was the opposite register: salt-worn matte surfaces, dull iron, soft overcast light, “a Ridley
+      Scott period piece” rather than a costume party.</p>
+    </div>
+    <div class="step good">
+      <span class="when">SESSION 2 · DEC 22, 16:15–16:35 — THE PIVOT</span>
+      <h3>Separate composition from likeness, and test composition for free</h3>
+      <blockquote>“Use the local Z image turbo model to do just storyboards of those 1st 5 Shots. That is a text only model. So, okay to keep it rough… Once we get the right feel and composition, then we will move on to the more expensive model and use of the inputted reference images.”
+      <cite>— Filmmaker</cite></blockquote>
+      <p>Five text-only storyboard frames were rendered locally with z-image-turbo (frozen seeds, no references attached), then re-done
+      as rough pencil panels. (One local-model quirk learned here: z-image-turbo zeroes negative conditioning, so “no cannon, no hand”
+      failed as an exclusion — the fix was a tighter <i>positive-only</i> reframing: boards and rope fill the frame, hand absent because
+      there is no room for it to exist yet.) Specific director notes drove the rerolls: S010 lose the cannon and the hand (the hand <i>enters</i> in the
+      video); S040 both men <i>inside</i> an empty cell, door open, jailer’s hand on it — not “standing at a window” with the door
+      already closed over them. Then, and only then, the five shots were rendered photorealistically in Muse Image 2 with
+      <b>the pencil panel as composition authority and the canonical stills as likeness/design authority</b>, prompts enhanced from the
+      art-direction brief toward the lived-in register.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <figure style="margin:0" class="contain">
+      <img src="philadelphia/pencil-storyboards-contact-sheet.jpg" alt="Pencil storyboard panels for the opening five shots">
+      <figcaption><b>Pencil storyboard set (S010–S040).</b> Composition, eyelines and staging locked for free, locally, before any
+      paid model saw them. Known weaknesses carried forward in writing (S020’s heel/foremast-loss still weak; an extra sailboat).</figcaption>
+    </figure>
+    <figure style="margin:0" class="contain">
+      <img src="philadelphia/muse-stills-v02-contact-sheet.jpg" alt="Photoreal Muse stills rendered from the pencil compositions">
+      <figcaption><b>The same five shots as Muse stills</b> — pencil composition, canonical likenesses, art-direction register
+      (slightly underexposed, 35mm grain, matte salt-worn surfaces). S010 is deliberately empty boards/rope: the hand is performance,
+      added by the video model.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="philadelphia/frame-10.jpg" alt="Finished opening shot: Bainbridge's order moment on the heeled deck">
+    <figcaption><b>Result in the cut (S030, ~0:10).</b> The v02 pipeline — storyboard composition + canonical likeness + register-enhanced
+    prompt + Grok animation — produced the opening five shots that survived into every assembly from v01 to the full trailer.</figcaption>
+  </figure>
+
+  <div class="note">
+    <h3>Rule extracted</h3>
+    <p><b>Never let an expensive model invent your composition.</b> Lock framing and staging on a free local model (text-only storyboards
+    or pencil panels), then spend reference-driven renders only on likeness and finish. References carry <i>who/what</i>; storyboards
+    carry <i>where/how</i>; prompts carry <i>what happens</i>. Conflating the three is what produced “community theater.”</p>
+  </div>
+</section>
+
+<!-- ============ 6 SHOTS ============ -->
+<section id="shots">
+  <div class="secno">Step 6 · Shot production</div>
+  <h2 class="sec">29 shots in four batches — and the fixes between them</h2>
+  <p class="sub">Every shot got its own prompt file (<code>shot-prompts/S010.md</code> … <code>G020.md</code>, 29 files) containing the Muse
+  first-frame prompt with ordered reference attachments, the Grok animation prompt, and sound/cut notes. Production ran in batches
+  of 5, 5, 10 and 9. The pattern per batch was always: stills → director review → animation → QA → assemble. Below are the
+  decisions that mattered, in the order they happened.</p>
+
+  <div class="pipe" aria-label="Per-shot pipeline">
+    <div class="node"><b>Script line</b><span>canon dialogue, timing, sound</span></div><div class="arrow">→</div>
+    <div class="node"><b>Shot prompt file</b><span>still + animation + notes</span></div><div class="arrow">→</div>
+    <div class="node"><b>Muse still</b><span>composition + likeness locks</span></div><div class="arrow">→</div>
+    <div class="node"><b>Grok animate</b><span>5 s, start frame, SFX/dialogue</span></div><div class="arrow">→</div>
+    <div class="node"><b>QA &amp; trim</b><span>contact sheet, levels</span></div><div class="arrow">→</div>
+    <div class="node"><b>Cut list JSON</b><span>assembly source of truth</span></div>
+  </div>
+
+  <div class="stepper">
+    <div class="step warn">
+      <span class="when">BATCH 1b · S040 GATE EXPERIMENTS</span>
+      <h3>The gate that wouldn’t close (2/3)</h3>
+      <p>S040’s cell door covered only two-thirds of the opening, so the prisoners never read as locked in. Two experiments followed,
+      both director-led: (1) text-to-video with only the two principals’ likeness references — worse: likenesses held and the gate
+      fully closed by the end frame, but colour/feel broke against the other four shots; (2) back to the Muse first frame, with the
+      animation prompt re-aimed to end on the clank and the edit trimmed to <i>cut before</i> the incomplete close is visible. The
+      shipped solution is (2) — <b>an editorial fix to a generation flaw, chosen over a regeneration</b>. The gate-day/night production
+      stills still carry the older one-sided staging and are flagged in the record as needing the same both-locked treatment.</p>
+    </div>
+
+    <div class="step">
+      <span class="when">BATCH 2 · S050–S080 · SCRIPT-CANON AUDIT</span>
+      <h3>“Script is canon, the shots are how that script is realized.”</h3>
+      <blockquote>“Do your animation prompts, have the script.md as the reference? I just realized, there seems to be a mismatch between the prompts and the overall script.”
+      <cite>— Filmmaker, Session 2, 17:38</cite></blockquote>
+      <p>An audit confirmed it: prompts had been derived from shot-list/art-direction notes rather than the script line-by-line.
+      Findings: S030’s spoken order and visible wounded man missing (a nod carries it instead); S040’s jailer staging added beyond
+      the script; S020’s swarm of boats vs the script’s single gunboat; cabin dialogue beats absent as generated speech; S050’s
+      unspecified sailor vs the script’s Tripolitan sailor. The batch-2 prompts were rewritten script-canon with dialogue beats
+      timed inside the planned trims, and voice-acting direction added to force character distinction — Preble as a 42-year-old
+      commodore (low measured baritone, clipped delivery) vs Decatur as a 25-year-old lieutenant (brighter tenor-baritone, earnest
+      rhythm checked by respect), per line (“could” carrying the upward energy of the proposal). The first five shots were kept
+      as-is at the filmmaker’s direction — the audit findings against them remain open (see “Still open”).</p>
+    </div>
+
+    <div class="step warn">
+      <span class="when">BATCH 2 · S050 / S055 / S080 FIXES</span>
+      <h3>A phantom ship, a duplicated line, and a boat that sailed away</h3>
+      <p>Three instructive failures: in S050 takes 1–2 a <i>replacement ship flashed in</i> and took the far-left frigate’s place — fixed
+      in t03 by identity-locking language (“the same anchored frigate, furled sails, position and scale held”) with the still also
+      passed as a reference, leaving only sailor/water/rigging micro-motion. In S055, Preble’s voice lead-in duplicated S060’s
+      line — the director’s call was to <b>kill S055’s audio</b> (a muted copy) rather than regenerate a fine picture. In S080, the
+      word “journey” in the prompt cued the ketch to sail; reworded, she stays anchored, furled, in flat light. And a geography
+      fix: S050/S080 were recast so the frigate sits far-left then at-right for the script’s left-to-right travel — a change that
+      overrides the shot list’s <i>Intrepid</i>-crossing intent for S080 and is flagged in the record for reconciliation.</p>
+    </div>
+
+    <div class="step">
+      <span class="when">BATCH 2 · S070 REVERSE</span>
+      <h3>Same room, same background = no geography</h3>
+      <p>S060/S070 shared chart, window and lamp position, so the cabin had no readable geography. S070 was redone from the opposite
+      angle (stern windows/aft bulkhead behind Decatur, lamp foreground-left). Lesson filed under <b>coverage</b>: a reverse that
+      reuses the master’s background is not a reverse.</p>
+    </div>
+
+    <div class="step good">
+      <span class="when">BATCH 3 · S085–S160</span>
+      <h3>Ten stills, no redos — then Arabic</h3>
+      <p>The ten stills (waterline hull, hold group, the red-cuff grip, two-ship master, Catalano/sentry pair, Decatur at the hatch,
+      empty wet deck, lantern flare) were selected first try. Animation followed, with two caveats recorded: S160’s collision reads
+      more as a lantern-carrier crossing, and dialogue was only level-checked. The director then directed the harbor exchange into
+      Arabic — translated lines, voice direction (“mature Libyan-maritime baritone” for the sentry; “calm practiced merchant Arabic
+      with slight foreign coloring” for Catalano), both lines re-rendered, English subtitles specified for post. “Board!” stayed
+      English, as rendered, because it had come out good. Arabic intelligibility was <b>not</b> ASR-checked — it needs the filmmaker’s ear.</p>
+    </div>
+
+    <div class="step">
+      <span class="when">BATCH 4 · S170–G020</span>
+      <h3>The fire, the catch, the cup, the title</h3>
+      <p>Nine remaining stills completed first-frame coverage for all 29 shots. One redo: S220 was reworked so <i>both</i> men are behind
+      bars when the cup changes hands (“let’s make it clear that both are still locked up”) — the closing gesture had to read as care
+      inside captivity, not a handover at freedom’s gate. G010 was rendered as a pure-black plate (mean luminance 0.0) with the card
+      text added in post for legibility; G020’s title shipped burned into the Grok clip itself — simple, but it means the title type
+      is not the serif face planned in art direction (see “Still open”).</p>
+    </div>
+  </div>
+
+  <figure class="contain">
+    <img src="philadelphia/stills-s085-s160.jpg" alt="Contact sheet of Muse first-frame stills for shots S085 to S160">
+    <figcaption><b>Batch 3 first frames (S085–S160).</b> The stills contact sheet is the QA instrument for this pipeline: eyelines, lantern
+    side, the empty dark space behind Catalano’s shoulder (S110), and the face revealed half-lit behind him (S130) are all checkable
+    at sheet scale before a cent is spent on animation.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="philadelphia/still-s100-master.jpg" alt="S100 two-ship master: Intrepid approaching Philadelphia at night, sentry's lantern above">
+    <figcaption><b>S100 two-ship master still.</b> <i>Philadelphia</i> towers frame-right, the sentry’s lantern marks her rail, <i>Intrepid</i> enters
+    from the left against open water — the geography the whole harbor sequence, and its S210 fire-wide match, is built on.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 7 SOUND ============ -->
+<section id="sound">
+  <div class="secno">Step 7 · Sound &amp; edit</div>
+  <h2 class="sec">Generate the effects, assemble by the numbers, score last</h2>
+  <p class="sub">Sound policy was set in Session 1 and refined once: <b>no music inside generated clips</b> (music must run across cuts to
+  tie them together), but <b>sound effects and scripted dialogue generated in-clip</b>, because “those will be more difficult to edit
+  in later.” Supers, subtitles and cards are likewise post work — legible, timed, and editable, never left to a video model.</p>
+
+  <div class="stepper">
+    <div class="step bad">
+      <span class="when">ASSEMBLY v01 → v02 → v03 — THE AUDIO-DRIFT BUG</span>
+      <h3>Crossfades that ate the timeline</h3>
+      <blockquote>“The audio of the dialogue drifted off its position from the original shots. S055 should be silent and the dialogue beats are in S060 and S070. please fix.” … “Try to do it as a true crossfade so that as the audio of one shot is fading as the audio of the next one begins.”
+      <cite>— Filmmaker, Session 2, 18:05–18:08</cite></blockquote>
+      <p>v01 used 0.25 s audio acrossfades at nine joins, which <b>compressed the audio timeline by 2.25 s</b> and pulled dialogue early
+      against picture. v02 fixed drift with sample-aligned hard concat (50 ms guards) — accurate, but left silence gaps the director
+      heard immediately (“so that it becomes a more seamless soundscape”). v03 is the actual solution and the one that shipped:
+      <b>boundary-centred crossfades (0.4–0.6 s) placed on an absolute timeline</b> via extended trims + delays + mix, in a per-join
+      JSON cut list — audio fades across the picture cut without moving a single beat. Verified by measurement: S055’s centre is
+      digital silence (−91 dB) with harbour/cabin tails blending only inside the crossfade windows; S060’s dialogue sits in its
+      scripted slot at full level.</p>
+    </div>
+
+    <div class="step warn">
+      <span class="when">SCORE · LOCAL ACE-MUSIC-V1-FLASH</span>
+      <h3>Six generations, one planner that wouldn’t listen</h3>
+      <p>A temporary underscore was generated locally (ComfyUI stopped with the filmmaker’s approval to free VRAM; service stopped
+      afterwards). The score planner ignored the slow, sparse brief and returned 120 BPM string-epic templates in E minor / G minor /
+      E♭ major. Three same-prompt seeds were scanned by measured loudness; the quietest, sparsest was mixed in — and rejected on
+      playback: “none of them quite work.” The rebrief added context the planner could use — <i>historical-drama trailer cue for the
+      grounding-to-order arc, dialogue-friendly negative space</i> — and returned 91 BPM plans (pizzicato urgency; sparse mournful
+      cello; somber tremolo/taiko). The cello take was closest to brief on paper; the filmmaker chose the pizzicato one
+      (<b>seed 90817263</b>) by ear. Lesson: <b>for music models, state the job (“trailer cue”), not just the mood — and audition, don’t
+      trust captions or loudness scans.</b> The chosen 45 s cue was looped (25–44.92 s section ×3, 2 s crossfades) to cover 97.5 s,
+      mixed at −14 dB, sidechain-ducked under dialogue, loudnorm I=−16.</p>
+    </div>
+
+    <div class="step good">
+      <span class="when">TEXT IN POST</span>
+      <h3>Supers and subtitles are edit decisions</h3>
+      <p>Date supers (S015, S080), the two Arabic-line subtitles, and the G010 captivity card were burned in during assembly from the
+      cut list — exact wording, exact timing, plain high-legibility type. The one exception is the G020 title, which is in the Grok
+      clip; replacing it with post type is listed as open work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 FINAL ============ -->
+<section id="final">
+  <div class="secno">Step 8 · Assembly</div>
+  <h2 class="sec">Full-trailer assembly v01 — and a QA cut built for fix notes</h2>
+  <p class="sub">Assemblies were built incrementally and each superseded the last in the record: opening five (16.00 s) → opening to
+  S080 (33.00 s) → with score v04/v05 → opening to S160 (64.01 s) → <b>full trailer v01 (S010–G020, 97.51 s)</b>. Every trim ≤0.25 s
+  from the shot list is accounted for in <code>cut-full-trailer-v01.json</code>, which is the reproducible recipe for the cut: source
+  file, source in/out, edit in/out, crossfade durations, music treatment, super/subtitle timings.</p>
+
+  <figure>
+    <img src="philadelphia/final-check-strip.jpg" alt="Filmstrip of frames across the full trailer assembly">
+    <figcaption><b>Assembly QA strip.</b> Note the register the pipeline holds across 29 shots and four production batches: gray daylight,
+    lamplit cabin, indigo harbor, fire, prison. Consistency of <i>world</i>, not just of faces, is what the storyboard-first pivot bought.</figcaption>
+  </figure>
+
+  <div class="storyline">
+  <div class="strip">
+    <figure><img src="philadelphia/frame-1.jpg" alt="S010 deck detail"><figcaption><b>S010 · 0:01</b> — rope, boards, braces.</figcaption></figure>
+    <figure><img src="philadelphia/frame-22.jpg" alt="S060 Preble in the cabin"><figcaption><b>S060 · 0:22</b> — Preble, hand on the report.</figcaption></figure>
+    <figure><img src="philadelphia/frame-47.jpg" alt="S110 Catalano"><figcaption><b>S110 · 0:47</b> — Catalano looks up; subtitle carries his Arabic.</figcaption></figure>
+    <figure><img src="philadelphia/frame-66.jpg" alt="S170 sentry at the waterline"><figcaption><b>S170 · 1:06</b> — the sentry surfaces, recognizes his own ship afire.</figcaption></figure>
+    <figure><img src="philadelphia/frame-76.jpg" alt="S190 Decatur in firelight"><figcaption><b>S190 · 1:16</b> — Decatur turns in spreading firelight.</figcaption></figure>
+    <figure><img src="philadelphia/frame-87.jpg" alt="S220 prison cup exchange"><figcaption><b>S220 · 1:27</b> — the cup, through the bars, both men locked in.</figcaption></figure>
+    <figure><img src="philadelphia/frame-90.jpg" alt="G010 black card"><figcaption><b>G010 · 1:30</b> — captivity card on black, set in post.</figcaption></figure>
+    <figure><img src="philadelphia/frame-95.jpg" alt="G020 title over black water"><figcaption><b>G020 · 1:35</b> — title over near-black water, fire reflection dying.</figcaption></figure>
+  </div>
+  </div>
+  <p class="quote-note">Frames above are extracted from <code>exports/full-trailer-assembly-v01.mp4</code> for this report.</p>
+
+  <div class="stepper">
+    <div class="step good">
+      <span class="when">SESSION 2 · DEC 22, 19:38 — THE LAST INSTRUCTION</span>
+      <h3>The director’s note that ends v01</h3>
+      <blockquote>“That looks good for now. There are a few shots and edits that will likely need to be adjusted. However, I don’t want to give a bunch of one-by-one feedback. So please make a QA cut. Which is the same full assembly trailer, but with the shot number and a running clock in the upper right corner of the frame. That way I’ll be able to grab screenshots and easily communicate which shot will need the fixes and at what timestamps.”
+      <cite>— Filmmaker, closing message of Session 2</cite></blockquote>
+      <p>The QA cut (<code>full-trailer-assembly-v01-QA.mp4</code>) burns in the shot number per segment and a running HH:MM:SS:FF timecode —
+      picture and sound identical to v01. It is an honest artifact of the process: <b>v01 is a draft the director has accepted as a
+      basis for notes, not a finished trailer</b>, and the tooling for giving those notes was generated alongside it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKED ============ -->
+<section id="worked">
+  <div class="secno">Synthesis</div>
+  <h2 class="sec">The pipeline that finally worked</h2>
+  <p class="sub">Stripped of the detours, the repeatable method that produced v01 is:</p>
+  <div class="pipe">
+    <div class="node"><b>1 · Script canon</b><span>timed script: picture, dialogue, sound, cards</span></div><div class="arrow">→</div>
+    <div class="node"><b>2 · Shot/beat docs</b><span>edit timings locked before any generation</span></div><div class="arrow">→</div>
+    <div class="node"><b>3 · Research specs</b><span>primary sources saved; locks vs open questions</span></div><div class="arrow">→</div>
+    <div class="node"><b>4 · Canonical refs</b><span>one approved anchor → coverage; one set only</span></div><div class="arrow">→</div>
+    <div class="node"><b>5 · Storyboards</b><span>free local text-only model; composition locked</span></div><div class="arrow">→</div>
+    <div class="node"><b>6 · First-frame stills</b><span>pencil = composition, refs = likeness</span></div><div class="arrow">→</div>
+    <div class="node"><b>7 · Animate</b><span>Grok image-to-video; SFX/dialogue in, music out</span></div><div class="arrow">→</div>
+    <div class="node"><b>8 · Assemble</b><span>JSON cut list; absolute-timeline crossfades; score last</span></div><div class="arrow">→</div>
+    <div class="node"><b>9 · QA cut</b><span>shot # + timecode burn-in for director notes</span></div>
+  </div>
+  <p>Two splits do most of the work. <b>Composition / likeness / motion are separated</b> across storyboard, reference stills and video
+  prompts, so no single model output carries more than one job. And <b>generation / edit are separated</b>: models produce 5-second
+  native clips with place-holder sound; all timing, text, transitions and music are decisions made later, in a readable JSON cut
+  list that can be re-rendered when a shot is replaced.</p>
+</section>
+
+<!-- ============ LEARNINGS ============ -->
+<section id="learnings">
+  <div class="secno">Learnings register</div>
+  <h2 class="sec">What the trial and error actually taught</h2>
+  <table>
+    <tr><th style="width:24%">Learning</th><th style="width:38%">Evidence in the sessions</th><th>Rule for next time</th></tr>
+    <tr><td><b>1. A trailer must suggest the feature, not just summarize the plot.</b></td><td>v1 diagnosed as a synopsis; callbacks (signalman, sentry, 1805 card) added without changing runtime.</td><td>Test every beat twice: “what happens?” and “what bigger story does this imply?” Plant recurring people/objects whose later states the trailer only previews.</td></tr>
+    <tr><td><b>2. Anchor-first beats grids and chains.</b></td><td>Master-sheet theory tested by the filmmaker himself; reversed when Grok preferred separate references. Anchor → approve → derive worked for a decade of angles.</td><td>Generate one neutral anchor, get director approval, derive single-angle references from it. Judge angles together, feed models one file at a time.</td></tr>
+    <tr><td><b>3. Watch the meter; batch small.</b></td><td>Codex 429 mid-batch produced no file; ~30% of a 5-hour limit burned on one ship set (~91k input tokens/frame, 1.18M total, from re-loading context + full-size refs per frame). Work resumed only after the 04:40 reset.</td><td>Estimate subscription burn before a batch; render 2–3 frames per session, inspect, continue; compress reference attachments. A scheduled resume beats a crashed overnight run. The same applies to video: Grok parallel bursts hit rate/concurrency limits (S010 v02, S055, S170) and had to be retried singly.</td></tr>
+    <tr><td><b>4. One variable per provider test.</b></td><td>Codex vs Muse at n=1, identical refs/sizes: Muse matched on people, drifted on ship geometry and palette (14 ports, gilt stern).</td><td>A/B the model only. Keep the loser's strengths as <i>control references</i> (Codex broadside governed Muse's stern redo).</td></tr>
+    <tr><td><b>5. Anchor each model's lineage to itself.</b></td><td>Muse Decatur uniform inherited the Codex face; re-anchoring to the Muse neutral fixed face + epaulette.</td><td>When switching providers, re-derive the portrait set in the new model before deriving anything from it.</td></tr>
+    <tr><td><b>6. Count your reference mentions.</b></td><td>First stern redo rejected pre-generation: 12 <code>@ImageN</code> mentions vs a limit of 10, no charge.</td><td>Budget attachments like tokens. Rewrite to the strongest 4 references instead of listing everything.</td></tr>
+    <tr><td><b>7. Storyboard composition for free; spend renders on likeness.</b></td><td>Round-one Grok read as “polished TV / community theater”; refs were copied for composition. Local z-image-turbo + pencil panels fixed framing before Muse/Grok spent anything.</td><td>Lock staging, eyelines, axis and empty-space-for-action on a text-only local model. Paid stills inherit composition; they don't invent it. Know your local model's prompt semantics — z-image-turbo zeroes negatives, so exclude by positive reframing, not by “no X” clauses.</td></tr>
+    <tr><td><b>8. The script, not the shot list, is prompt canon.</b></td><td>Audit found missing dialogue, invented staging (jailer), wrong boat counts — prompts had drifted from <code>script.md</code>.</td><td>Write animation prompts from script lines with beat timing inside the trim. Re-audit after every batch.</td></tr>
+    <tr><td><b>9. Wording is a control surface.</b></td><td>“Journey” made <i>Intrepid</i> sail away; a replacement ship flashed in S050 until identity-lock language held her; S055's duplicated line was fixed by muting, not regenerating.</td><td>Specify what must <i>stay</i> (position, scale, furled state) as explicitly as what moves. Prefer the cheapest correct fix: mute, trim, or cut-before-flaw over re-render.</td></tr>
+    <tr><td><b>10. Voice direction needs ages and jobs.</b></td><td>Preble 42 vs Decatur 25 written into prompts (baritone/tenor, pace, per-line delivery); Arabic lines translated with cultural voice notes + post subtitles.</td><td>Cast voices in the prompt: age, register, pace, diction, and the verb of each line. Keep generated dialogue only where the script speaks.</td></tr>
+    <tr><td><b>11. Crossfades belong on an absolute timeline.</b></td><td>Simple acrossfades compressed audio 2.25 s on a 33 s assembly and drifted dialogue; hard concat left gaps; boundary-centred fades via extended trims fixed both.</td><td>Assemble audio with delays on a fixed timeline and a per-join duration list. Verify silences/dialogue slots by measurement, not by ear alone.</td></tr>
+    <tr><td><b>12. State the music's job, then audition.</b></td><td>ACE planner returned 120 BPM epics against a sparse brief; “historical drama trailer cue” rebrief yielded usable 91 BPM plans; loudness scan ≠ suitability.</td><td>Prompt music with use-context (“trailer cue, dialogue-friendly negative space”), generate a small seed batch, select by playback.</td></tr>
+    <tr><td><b>13. Text is post, never generation.</b></td><td>Supers, subtitles and the captivity card are burned in from the cut list — exact and timed. Exception (G020 title) is now open work.</td><td>Models draw pictures; the edit draws type. Burn text in the assembly step so wording stays editable until picture lock.</td></tr>
+    <tr><td><b>14. Keep rejects; label the canonical set.</b></td><td>Wrong-mast grounding, three-mast <i>Intrepid</i>, ketch-superseded still, Codex v01 sheets — all preserved as variants; Codex set archived with a do-not-use header.</td><td>Never overwrite. One canonical folder per asset class, everything else archived with its reason. Future prompts attach by path, so ambiguity is a production bug.</td></tr>
+  </table>
+</section>
+
+<!-- ============ OPEN ============ -->
+<section id="open">
+  <div class="secno">Open work</div>
+  <h2 class="sec">Still to refine — stated plainly</h2>
+  <p class="sub">v01 is a director-accepted <i>basis for notes</i>. The record itself, and the filmmaker’s closing message (“a few shots and
+  edits that will likely need to be adjusted”), name the following. Nothing here is hidden; several items were deliberately
+  deferred to reach a whole-trailer draft.</p>
+
+  <div class="open">
+    <div class="row head"><div>Item</div><div>Detail from the project record</div><div>Status</div></div>
+    <div class="row"><div>First-five script gaps</div><div>Script-canon audit: S030 has a nod, not the spoken “Lower the colors” or a visible wounded man; S040’s jailer/both-inside staging adds a character the script doesn’t have; S020 swarms boats where the script has one gunboat. Kept as-is per director decision; revised prompts exist, unrendered.</div><div class="verdict v-warn">DEFERRED</div></div>
+    <div class="row"><div>S040 gate</div><div>Door leaf covers ~⅔ of the opening; shipped fix is trimming before the incomplete close. A narrower doorway / full-front gate was identified but not yet built. Gate-day/night production stills need the same both-locked restaging.</div><div class="verdict v-warn">EDITORIAL FIX</div></div>
+    <div class="row"><div>S050 / S080 geography</div><div>The far-left → at-right frigate recast overrides the shot list’s planned <i>Intrepid</i> crossing in S080; flagged in <code>shot-prompts/S080.md</code> for reconciliation. S050 t03 still has sails that “read as set.”</div><div class="verdict v-warn">RECONCILE</div></div>
+    <div class="row"><div>Shot caveats kept in v01</div><div>S020: Grok reframed wider than the still, heel reads mild. S100 t02: framing slightly wider than still. S160: collision reads as a lantern-carrier crossing.</div><div class="verdict v-mid">ACCEPTED W/ CAVEAT</div></div>
+    <div class="row"><div>Dialogue intelligibility</div><div>Cabin and Arabic dialogue presence verified by audio levels only — explicitly <b>not ASR-checked</b>. Arabic pronunciation, voice consistency across cuts, and “Board!” intelligibility await the filmmaker’s ear at QA.</div><div class="verdict v-bad">UNVERIFIED</div></div>
+    <div class="row"><div>Music</div><div>Temporary local score, looped ×3 from a 20 s section to cover 97.5 s; seed chosen by ear from six generations. A purpose-written cue matched to picture (and the script’s “cut the score at the prison return”) is future work — the current loop does not follow the beats.</div><div class="verdict v-warn">TEMPORARY</div></div>
+    <div class="row"><div>Title &amp; type</div><div>G020 title is burned into the Grok clip (by ~1 s, despite a no-text direction) rather than set in post in the planned period serif; supers/subtitles are burned pixels, not a text track. Fine for a draft; not for iterated revisions.</div><div class="verdict v-warn">POST WORK</div></div>
+    <div class="row"><div>Machine state</div><div>ComfyUI was stopped (with approval) to free VRAM for the local ACE score and left stopped; the ACE service was stopped afterwards (~13 GB VRAM free). Restarting either is a manual step before the next local generation round.</div><div class="verdict v-mid">LEFT STOPPED</div></div>
+    <div class="row"><div>Reference approvals</div><div>Many still/reference decisions remain “provisional pending filmmaker approval” in <code>takes.md</code>; ochre band rendered lighter than “muted” on the Codex anchor. The canonical Muse set is the working truth, not a locked one.</div><div class="verdict v-mid">PROVISIONAL</div></div>
+    <div class="row"><div>Costs &amp; versioning</div><div>Muse stills are costed ($0.01/image; $0.85 across the logged batches). Codex draws report no itemized cost and Grok jobs record IDs without prices, so a true cost-per-usable-shot cannot yet be computed. The repository has no commits yet and media/exports are git-ignored — the record lives on one disk.</div><div class="verdict v-warn">ACCOUNTING GAP</div></div>
+  </div>
+
+  <p>Suggested next pass, in the order the QA cut was built to support: director screens the QA assembly and marks fixes by
+  shot/timecode; decide the script-canon items (S030 line, S020 boat count, S040 staging) once, then re-render only those shots;
+  ASR/ear-check all dialogue; replace the looped temp score with a beat-mapped cue; rebuild G020 title and text as post elements;
+  and only then picture-lock.</p>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section id="evidence">
+  <div class="secno">Evidence</div>
+  <h2 class="sec">Project index — everything above is checkable</h2>
+  <p class="sub">The files below live in the <code>movieFactory</code> project folder (<code>experiments/burn-the-philadelphia/</code>) alongside the
+  session transcripts; they are named here as a record, not linked, because the 70 MB assemblies and working media stay in the project.</p>
+  <div class="grid2">
+    <div class="card"><h3>Documents</h3><ul class="tight">
+      <li><code>experiment.md</code> — brief, anchors, status</li>
+      <li><code>script.md</code> · <code>beats.md</code> · <code>shots.md</code> — v03 writing set</li>
+      <li><code>art-direction.md</code> · <code>trailer-reference.md</code></li>
+      <li><code>historical-source-index.md</code> + reference specs (ships / settings / leads / supporting)</li>
+      <li><code>takes.md</code> — every generation decision, flaw and fix quoted in this report</li>
+    </ul></div>
+    <div class="card"><h3>Media &amp; assemblies</h3><ul class="tight">
+      <li><code>exports/full-trailer-assembly-v01.mp4</code> — 97.51 s, 1472×608, 24 fps</li>
+      <li><code>exports/full-trailer-assembly-v01-QA.mp4</code> — shot # + timecode QA cut</li>
+      <li><code>cut-full-trailer-v01.json</code> — trim/crossfade/music recipe</li>
+      <li><code>media/takes/</code> — 43 native Grok clips + contact sheets (kept, incl. rejects)</li>
+      <li><code>media/refs/</code> — canonical Muse set, Codex archive, storyboards, stills batches, 29 historical sources</li>
+      <li><code>shot-prompts/</code> — 29 per-shot prompt files as actually submitted</li>
+    </ul></div>
+  </div>
+
+  <figure class="contain">
+    <img src="philadelphia/stills-s170-g020.jpg" alt="Contact sheet of final batch stills S170 to G020">
+    <figcaption><b>Final batch stills (S170–G020).</b> The sentry at the waterline, first gunport glow, Decatur in firelight, the catch
+    beside the red cuff, the fire wide, the matched prison gate, and the two text plates — first-frame coverage for the complete
+    29-shot list.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="philadelphia/still-s210-fire-wide.jpg" alt="S210 still: Intrepid pulls left from the burning Philadelphia">
+    <figcaption><b>S210 still — the shot the trailer’s geography was built to earn.</b> Tall frigate burning at right, low two-masted ketch
+    pulling left into dark water, one fire reflection between them. Compare Moran’s 1897 composition reference at Step 2: same idea,
+    rebuilt on the trailer’s own axis and hulls.</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <p><b>Burn the Philadelphia — process report v01.</b> Compiled 22 December 2026 from OpenCode sessions
+  <code>ses_d655cd3e3ffe7FgJ04gO1uc7Ot</code> (“Ambitious Video Project Idea Mind”) and
+  <code>ses_d63db143effekW2ofC3GBP0jdV</code> (“Use Codex Chatgpt Subscription Reference”), cross-checked against
+  <code>experiments/burn-the-philadelphia/takes.md</code>, the v03 script/shot documents, and ffprobe verification of
+  <code>exports/full-trailer-assembly-v01.mp4</code> (97.54 s container duration; 97.51 s edit). Still frames in this report are
+  extracted from that assembly; contact sheets are the production’s own QA sheets, resized for the web.
+  Historical dialogue and the prison closing are dramatized, as noted in the script itself.</p>
+</footer>
+
+</main>
+</body>
+</html>
